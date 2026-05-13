@@ -8,7 +8,7 @@ coroutines = "1.9.0"
 binaryCompabilityValidator = "0.13.2"
 
 logback = "1.5.3"
-kotest = "6.0.0.M2"
+kotest = "6.1.11"
 kermit = "2.0.3"
 
 #Frameworks
@@ -24,7 +24,8 @@ arcadedb = "26.3.2"
 gremlin = "3.8.0"
 
 #Testing
-testcontainers = "1.21.4"
+testcontainers = "2.0.4"
+
 # BASE
 jvm-compiler = "21"
 jvm-language = "21"
@@ -32,6 +33,7 @@ jvm-language = "21"
 [libraries]
 jackson-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 jackson-datatype = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version = "0.23.2" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 ok-mkpl-specs = "ru.otus.otuskotlin.marketplace:ok-marketplace-specs:0.1.0"

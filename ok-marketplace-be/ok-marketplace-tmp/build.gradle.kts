@@ -1,24 +1,36 @@
 plugins {
     id("build-jvm")
+    application
 }
 
 val catalogs = extensions.getByType(org.gradle.api.artifacts.VersionCatalogsExtension::class.java)
 val libsCatalog = catalogs.named("libs")
 val kotlinVersion: String = libsCatalog.findVersion("kotlin").get().requiredVersion
 
-// 1. Настраиваем конфигурацию для получения файла из другого проекта
-val resourcesFromLib by configurations.creating {
+val resourcesFromLib = configurations.create("resourcesFromLib") {
     isCanBeResolved = true
     isCanBeConsumed = false
+}
+
+application {
+    mainClass.set("MainKt")
 }
 
 dependencies {
     implementation(libsCatalog.findLibrary("kotlinx-datetime").get())
     resourcesFromLib("ru.otus.otuskotlin.marketplace:ok-marketplace-dcompose:0.1.0:resources@zip")
+
+    implementation(project(":ok-marketplace-api-log1"))
+    implementation("ru.otus.otuskotlin.marketplace.libs:ok-marketplace-lib-logging-common")
+    implementation("ru.otus.otuskotlin.marketplace.libs:ok-marketplace-lib-logging-logback")
+
+    implementation(project(":ok-marketplace-common"))
+
+    implementation(libs.coroutines.core)
 }
 
 tasks {
-    val extractLibResources by registering(Copy::class) {
+    val extractLibResources = register<Copy>("extractLibResources") {
         description = "Извлекаем ресурсы из zip"
         from(resourcesFromLib.incoming.files.elements.map {
             it.map { file -> zipTree(file) }
@@ -26,6 +38,6 @@ tasks {
         into(layout.buildDirectory.dir("dcompose"))
     }
 
-    val build by getting { dependsOn(extractLibResources) }
+    getByName("build") { dependsOn(extractLibResources) }
 }
 
