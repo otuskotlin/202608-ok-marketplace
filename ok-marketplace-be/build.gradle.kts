@@ -52,7 +52,7 @@ tasks {
         logger.lifecycle("isLinuxOS: $isLinuxOS")
 
 
-//        dependsOn(project("ok-marketplace-app-spring").tasks.getByName("dockerBuildJvm"))
+        dependsOn(project("ok-marketplace-app-spring").tasks.getByName("dockerBuildJvm"))
 //        dependsOn(project("ok-marketplace-app-ktor").tasks.getByName("dockerBuildJvm"))
 //        dependsOn(project("ok-marketplace-app-ktor").tasks.getByName("dockerBuildLinuxX64"))
 //        dependsOn(project("ok-marketplace-app-rabbit").tasks.getByName("dockerBuildJvm"))

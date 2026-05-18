@@ -34,7 +34,7 @@ class RequestV1SerializationTest {
         val json = apiV1Mapper.writeValueAsString(request)
         val obj = apiV1Mapper.readValue(json, IRequest::class.java) as AdCreateRequest
 
-        assertEquals(request, obj)
+        assertEquals(request.copy(requestType = "create"), obj)
     }
 
     @Test

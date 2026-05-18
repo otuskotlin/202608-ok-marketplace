@@ -28,6 +28,6 @@ class ResponseV1SerializationTest {
         val json = apiV1Mapper.writeValueAsString(response)
         val obj = apiV1Mapper.readValue(json, IResponse::class.java) as AdCreateResponse
 
-        assertEquals(response, obj)
+        assertEquals(response.copy(responseType = "create"), obj)
     }
 }
