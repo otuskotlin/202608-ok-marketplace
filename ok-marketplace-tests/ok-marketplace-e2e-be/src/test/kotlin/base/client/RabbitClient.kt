@@ -37,7 +37,7 @@ class RabbitClient(
         channel.exchangeDeclare(exchangeName, "direct", false)
 
         // Создаем неустойчивую, эксклюзивную, автоудаляемую очередь для ответов
-        channel.queueDeclare(queueOutName, false, false, true, null)
+        channel.queueDeclare(queueOutName, false, true, true, null)
         channel.queueBind(queueOutName, exchangeName, routingKeyOut)
 
         val deliverCallback = DeliverCallback { consumerTag, delivery ->
@@ -62,7 +62,7 @@ class RabbitClient(
 
         println("Send $version:\n$request")
 
-        channel.queueDeclare(routingKeyIn, false, false, false, null)
+        channel.queueDeclare(routingKeyIn, true, false, false, null)
         channel.queueBind(routingKeyIn, exchangeName, routingKeyIn)
 
         channel.basicPublish(exchangeName, routingKeyIn, null, request.toByteArray())

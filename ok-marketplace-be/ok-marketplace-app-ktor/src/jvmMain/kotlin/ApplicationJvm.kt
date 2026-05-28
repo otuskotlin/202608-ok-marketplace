@@ -2,6 +2,7 @@ package ru.otus.otuskotlin.marketplace.app.ktor
 
 import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.cio.EngineMain
 import io.ktor.server.plugins.autohead.*
 import io.ktor.server.plugins.cachingheaders.*
 import io.ktor.server.plugins.calllogging.CallLogging
@@ -17,7 +18,7 @@ import ru.otus.otuskotlin.marketplace.app.ktor.plugins.initAppSettings
 import ru.otus.otuskotlin.marketplace.app.ktor.v1.wsHandlerV1
 
 // function with config (application.conf)
-fun main(args: Array<String>): Unit = io.ktor.server.tomcat.jakarta.EngineMain.main(args)
+fun main(args: Array<String>): Unit = EngineMain.main(args)
 
 @Suppress("unused") // Referenced in application.conf
 fun Application.moduleJvm(
@@ -31,6 +32,10 @@ fun Application.moduleJvm(
     }
     module(appSettings)
 
+    // Неофициальное задание. Попробуйте сделать этот код работающим
+//    val rabbitServer = RabbitApp(appSettings, this@moduleJvm)
+//    rabbitServer?.start()
+
     routing {
         route("v1") {
             install(ContentNegotiation) {
@@ -43,3 +48,4 @@ fun Application.moduleJvm(
         }
     }
 }
+
