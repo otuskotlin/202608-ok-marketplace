@@ -46,10 +46,6 @@ kotlin {
                 implementation(libs.ktor.server.headers.caching)
                 implementation(libs.ktor.server.websocket)
 
-//                // Для того, чтоб получать содержимое запроса более одного раза
-//                В Application.main добавить `install(DoubleReceive)`
-//                implementation("io.ktor:ktor-server-double-receive:${libs.versions.ktor.get()}")
-
                 implementation(project(":ok-marketplace-common"))
                 implementation(project(":ok-marketplace-app-common"))
                 implementation(project(":ok-marketplace-biz"))
