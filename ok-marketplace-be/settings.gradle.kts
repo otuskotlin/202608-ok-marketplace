@@ -32,5 +32,10 @@ include(":ok-marketplace-tmp")
 include(":ok-marketplace-api-v1-jackson")
 include(":ok-marketplace-api-v1-mappers")
 include(":ok-marketplace-api-v2-kmp")
+include(":ok-marketplace-api-log1")
+
 include(":ok-marketplace-common")
 include(":ok-marketplace-stubs")
+
+include(":ok-marketplace-app-common")
+
