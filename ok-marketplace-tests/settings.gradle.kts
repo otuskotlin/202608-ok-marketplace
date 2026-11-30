@@ -20,6 +20,8 @@ pluginManagement {
     }
 }
 
-//include(":ok-marketplace-api-v1-jackson")
-//include(":ok-marketplace-api-v2-kmp")
 include(":ok-marketplace-e2e-be")
+
+includeBuild("../ok-marketplace-be")
+includeBuild("../ok-marketplace-other")
+includeBuild("../ok-marketplace-libs")

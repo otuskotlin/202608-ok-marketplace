@@ -1,6 +1,5 @@
 package ru.otus.otuskotlin.marketplace.e2e.be
 
-import org.junit.Ignore
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
