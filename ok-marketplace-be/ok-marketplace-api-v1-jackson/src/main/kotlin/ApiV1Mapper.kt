@@ -1,14 +1,19 @@
 package ru.otus.otuskotlin.marketplace.api.v1
 
-import com.fasterxml.jackson.databind.MapperFeature
-import com.fasterxml.jackson.databind.json.JsonMapper
+import com.fasterxml.jackson.annotation.JsonInclude
 import ru.otus.otuskotlin.marketplace.api.v1.models.IRequest
 import ru.otus.otuskotlin.marketplace.api.v1.models.IResponse
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.MapperFeature
+import tools.jackson.databind.json.JsonMapper
+import tools.jackson.module.kotlin.kotlinModule
 
-val apiV1Mapper = JsonMapper.builder().run {
-//    configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+val apiV1Mapper: JsonMapper = JsonMapper.builder().run {
+    addModule(kotlinModule())
+    enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
     enable(MapperFeature.USE_BASE_TYPE_AS_DEFAULT_IMPL)
-//    setSerializationInclusion(JsonInclude.Include.NON_NULL)
+    // Without it a null type field is written twice and replaces the real type
+    changeDefaultPropertyInclusion { it.withValueInclusion(JsonInclude.Include.NON_NULL) }
     build()
 }
 

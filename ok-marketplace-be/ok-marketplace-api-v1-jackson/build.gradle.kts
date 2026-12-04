@@ -15,7 +15,6 @@ dependencies {
 
     implementation(kotlin("stdlib"))
     implementation(libs.jackson.kotlin)
-    implementation(libs.jackson.datatype)
     testImplementation(kotlin("test-junit"))
 }
 
