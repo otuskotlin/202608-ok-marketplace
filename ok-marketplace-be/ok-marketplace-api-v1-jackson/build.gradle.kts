@@ -14,7 +14,9 @@ dependencies {
     specsFromLib("ru.otus.otuskotlin.marketplace:ok-marketplace-specs:0.1.0:spec@zip")
 
     implementation(kotlin("stdlib"))
-    implementation(libs.jackson.kotlin)
+    // api, а не implementation: публичный API модуля (val apiV1Mapper: JsonMapper)
+    // использует типы Jackson 3, поэтому они должны быть видны потребителям
+    api(libs.jackson.kotlin)
     testImplementation(kotlin("test-junit"))
 }
 

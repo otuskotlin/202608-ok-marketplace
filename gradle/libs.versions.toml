@@ -1,6 +1,6 @@
 [versions]
 openapi-generator = "7.12.0"
-jackson = "3.1.0"
+jackson = "3.1.1"
 kotlinx-serialization = "1.11.0"
 kotlin = "2.4.20"
 kotlinx-datetime = "0.6.2"
@@ -22,6 +22,9 @@ cassandra = "4.17.0"
 #arcadedb = "25.9.1"
 arcadedb = "26.3.2"
 gremlin = "3.8.0"
+
+# Docker
+muschko = "9.4.0"
 
 #Testing
 testcontainers = "2.0.4"
@@ -144,3 +147,9 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
 spring-dependencies = { id = "io.spring.dependency-management", version = "1.1.7" }
 spring-kotlin = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+
+# Ktor
+ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
+
+# Docker
+muschko-remote = { id = "com.bmuschko.docker-remote-api", version.ref = "muschko" }
