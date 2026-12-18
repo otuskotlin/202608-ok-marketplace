@@ -11,14 +11,6 @@ plugins {
     alias(libs.plugins.muschko.remote)
 }
 
-ktor {
-    docker {
-        localImageName.set(project.name)
-        imageTag.set(project.version.toString())
-        jreVersion.set(JavaVersion.VERSION_21)
-    }
-}
-
 //jib {
 //    from.image = "eclipse-temurin:21-jre"
 //    container.mainClass = "io.ktor.server.cio.EngineMain"
@@ -141,6 +133,7 @@ tasks {
         dependsOn(linkReleaseExecutableLinuxX64)
         dependsOn(linuxX64ProcessResources)
         group = "docker"
+        destFile.set(layout.buildDirectory.file("docker-x64/Dockerfile"))
         from(Dockerfile.From("ubuntu:22.04").withPlatform("linux/amd64"))
         doFirst {
             copy {
@@ -150,7 +143,8 @@ tasks {
             }
         }
         copyFile(nativeFileX64.name, "/app/")
-        copyFile("application.yaml", "/app/")
+        // Native config is stored with "_" suffix in commonMain resources to avoid clash with jvm config
+        copyFile("application.yaml_", "/app/application.yaml")
         exposePort(8080)
         workingDir("/app")
         entryPoint("/app/${nativeFileX64.name}", "-config=./application.yaml")
@@ -164,9 +158,53 @@ tasks {
     val dockerBuildX64Image by creating(DockerBuildImage::class) {
         group = "docker"
         dependsOn(dockerDockerfileX64)
+        inputDir.set(dockerDockerfileX64.destDir)
         images.add("$imageName-x64:${rootProject.version}")
         images.add("$imageName-x64:latest")
         platform.set("linux/amd64")
+    }
+    val jvmJar by getting(Jar::class)
+    val jvmRuntimeFiles = kotlin.jvm().compilations.getByName("main").runtimeDependencyFiles
+
+    val dockerDockerfileJvm by creating(Dockerfile::class) {
+        dependsOn(jvmJar)
+        group = "docker"
+        destFile.set(layout.buildDirectory.file("docker-jvm/Dockerfile"))
+        from(Dockerfile.From("eclipse-temurin:21-jre").withPlatform("linux/amd64"))
+        doFirst {
+            copy {
+                from(jvmJar.archiveFile)
+                into("${this@creating.destDir.get()}")
+                rename { "app.jar" }
+            }
+            copy {
+                from(jvmRuntimeFiles)
+                into("${this@creating.destDir.get()}/libs")
+            }
+        }
+        copyFile("app.jar", "/app/app.jar")
+        copyFile("libs", "/app/libs")
+        exposePort(8080)
+        workingDir("/app")
+        entryPoint("java", "-cp", "/app/app.jar:/app/libs/*", "ru.otus.otuskotlin.marketplace.app.ktor.ApplicationJvmKt")
+    }
+    val dockerBuildJvmImage by creating(DockerBuildImage::class) {
+        group = "docker"
+        dependsOn(dockerDockerfileJvm)
+        inputDir.set(dockerDockerfileJvm.destDir)
+        images.add("${project.name}-jvm:${rootProject.version}")
+        images.add("${project.name}-jvm:latest")
+        platform.set("linux/amd64")
+    }
+
+    // Names are used by buildImages task in the root be project
+    register("dockerBuildJvm") {
+        group = "docker"
+        dependsOn(dockerBuildJvmImage)
+    }
+    register("dockerBuildLinuxX64") {
+        group = "docker"
+        dependsOn(dockerBuildX64Image)
     }
     val dockerPushX64Image by creating(DockerPushImage::class) {
         group = "docker"
